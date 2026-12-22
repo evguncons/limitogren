@@ -44,7 +44,6 @@ st.markdown("""
             left: 0;
             width: 100vw;
             height: 100vh;
-            height: 100dvh;
             border: none;
             z-index: 999999;
             display: block; /* Boşlukları önlemek için */
@@ -53,13 +52,21 @@ st.markdown("""
     """, unsafe_allow_html=True)
 
 # -----------------------------------------------------------------------------
-# Formu Gösterme
+# HTML Dosyasını Okuma ve Gösterme
 # -----------------------------------------------------------------------------
-# Form, görselleriyle birlikte "form" klasöründen gerçek bir sayfa olarak sunulur.
-form_klasoru = os.path.join(os.path.dirname(os.path.abspath(__file__)), "form")
+html_file_path = os.path.join(os.path.dirname(__file__), 'index.html')
 
-if os.path.exists(os.path.join(form_klasoru, "index.html")):
-    limit_formu = components.declare_component("limit_formu", path=form_klasoru)
-    limit_formu()
+if os.path.exists(html_file_path):
+    try:
+        with open(html_file_path, 'r', encoding='utf-8') as f:
+            html_code = f.read()
+
+        # DÜZELTME BURADA YAPILDI:
+        # 1. scrolling=True eklendi.
+        # 2. height değeri CSS ile ezilse de, Python tarafında bir yer kaplaması için bırakıldı.
+        components.html(html_code, height=1000, scrolling=True)
+
+    except Exception as e:
+        st.error(f"Hata: {e}")
 else:
-    st.error("form/index.html bulunamadı! Lütfen form klasörünün app.py ile aynı yerde olduğundan emin olun.")
+    st.error("index.html bulunamadı! Lütfen dosyanın app.py ile aynı klasörde olduğundan emin olun.")
